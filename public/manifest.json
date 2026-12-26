@@ -1,0 +1,11 @@
+{
+  "name": "Meisterwerke – Das Gemälde-Quiz",
+  "short_name": "Meisterwerke",
+  "description": "Klassisches Zwei-Spieler-Kunstquiz im Goldrahmen – für 9:16 Hochformat und 16:9 TV-Querformat.",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#15100d",
+  "theme_color": "#15100d",
+  "lang": "de"
+}

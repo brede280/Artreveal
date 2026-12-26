@@ -1,0 +1,6 @@
+{
+  "name": "Meisterwerke – Das Gemälde-Quiz",
+  "description": "Ein klassisches Zwei-Spieler-Kunstquiz im 9:16-Format: Berühmte Gemälde im Goldrahmen nach und nach aufdecken, früh erraten und mehr über Epoche und Inhalt erfahren.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
