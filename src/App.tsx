@@ -651,8 +651,8 @@ export default function App() {
           <section
             className={`antique-scroll relative z-10 flex h-full overflow-y-auto ${
               isTv
-                ? 'flex-row items-center justify-center gap-12 px-12 py-8'
-                : 'flex-col justify-between px-5 py-5'
+                ? 'flex-row items-center justify-center gap-12 px-12 pt-8 pb-[calc(76px_+_env(safe-area-inset-bottom))]'
+                : 'flex-col justify-between px-5 pt-5 pb-[calc(76px_+_env(safe-area-inset-bottom))]'
             }`}
           >
             {/* Discreet corner controls (no navigation bar) */}
@@ -912,7 +912,7 @@ export default function App() {
 
         {/* ================= 16:9 TV REVEAL (FULLSCREEN, ZERO-SCROLL) ================= */}
         {isTv && phase === 'REVEAL' && currentOutcome && (
-          <section className="relative z-10 flex h-full min-h-0 w-full flex-col overflow-hidden px-6 py-3.5">
+          <section className="relative z-10 flex h-full min-h-0 w-full flex-col overflow-hidden px-6 pt-3.5 pb-[calc(76px_+_env(safe-area-inset-bottom))]">
             {/* Compact top score & round line */}
             <header className="flex h-10 shrink-0 items-center justify-between gap-4 border-b border-[#c9a14a]/28 pb-2">
               <div className="flex items-center gap-4 text-xs text-[#e8d49f]/90 tabular-nums">
@@ -988,7 +988,7 @@ export default function App() {
 
         {/* ================= 16:9 TV WIDESCREEN LAYOUT (PLAYING / INPUT) ================= */}
         {isTv && (phase === 'PLAYING' || phase === 'INPUT') && (
-          <section className="relative z-10 flex h-full min-h-0 w-full flex-row items-stretch gap-5 px-6 py-4">
+          <section className="relative z-10 flex h-full min-h-0 w-full flex-row items-stretch gap-5 px-6 pt-4 pb-[calc(76px_+_env(safe-area-inset-bottom))]">
             {/* Left wing: Fixed header + Player 1 card + (+4 Felder) directly beneath */}
             <aside className="flex w-[23%] min-w-[190px] max-w-[265px] shrink-0 flex-col py-1">
               <div className="flex h-11 shrink-0 flex-col justify-center">
@@ -1094,9 +1094,11 @@ export default function App() {
           </section>
         )}
 
+        {/* Bottom padding (76px + safe-area) on the game screens keeps the
+            controls clear of the Netlify badge in the bottom-right corner. */}
         {/* ================= 9:16 PORTRAIT LAYOUT ================= */}
         {!isTv && (phase === 'PLAYING' || phase === 'INPUT' || phase === 'REVEAL') && (
-          <section className="relative z-10 flex h-full min-h-0 flex-col px-4 pt-3 pb-3.5">
+          <section className="relative z-10 flex h-full min-h-0 flex-col px-4 pt-3 pb-[calc(76px_+_env(safe-area-inset-bottom))]">
             <header className="flex shrink-0 items-center justify-between gap-2">
               <span className="font-display text-xs font-semibold tracking-wide text-[#f4dfaa] tabular-nums">
                 Gemälde {roundNumber} / {effectiveTotalRounds}
@@ -1320,7 +1322,9 @@ export default function App() {
         {phase === 'FINISHED' && (
           <section
             className={`relative z-10 flex h-full min-h-0 flex-col ${
-              isTv ? 'mx-auto w-full max-w-[920px] px-10 py-6' : 'px-5 py-6'
+              isTv
+                ? 'mx-auto w-full max-w-[920px] px-10 pt-6 pb-[calc(76px_+_env(safe-area-inset-bottom))]'
+                : 'px-5 pt-6 pb-[calc(76px_+_env(safe-area-inset-bottom))]'
             }`}
           >
             <CornerUtilityIcons className="absolute top-4 right-4" />
