@@ -17,7 +17,7 @@ interface TileZoomOverlayProps {
 
 /**
  * Smoothly zooms a single newly revealed tile up to fullscreen size for detailed
- * viewing, shows a subtle 3-second countdown bar, and zooms gracefully back out
+ * viewing, shows a subtle 1.5-second countdown bar, and zooms gracefully back out
  * to the complete painting overview.
  */
 export const TileZoomOverlay: React.FC<TileZoomOverlayProps> = ({
@@ -25,7 +25,7 @@ export const TileZoomOverlay: React.FC<TileZoomOverlayProps> = ({
   gridSize,
   tileIndex,
   aspectRatio,
-  durationMs = 3000,
+  durationMs = 1500,
   playerNames,
   isTvMode,
   onFinish,
@@ -110,12 +110,12 @@ export const TileZoomOverlay: React.FC<TileZoomOverlayProps> = ({
         </GoldFrame>
       </div>
 
-      {/* Subtle antique caption, 3-second countdown bar & instant buzz shortcuts */}
+      {/* Subtle antique caption, 1.5-second countdown bar & instant buzz shortcuts */}
       <div
         className="mt-4 flex w-full max-w-[520px] flex-col items-center gap-2.5"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* 3-second visual countdown bar */}
+        {/* 1.5-second visual countdown bar */}
         <div className="h-[3px] w-full max-w-[340px] overflow-hidden rounded-full bg-[#c9a14a]/22">
           <div
             key={`${painting.id}-${tileIndex}`}

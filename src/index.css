@@ -265,7 +265,7 @@ body,
   animation: plaqueRise 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* 3-second fullscreen tile zoom animations (compositor-only) */
+/* 1.5-second fullscreen tile zoom animations (compositor-only) */
 @keyframes zoomBackdropIn {
   from {
     opacity: 0;

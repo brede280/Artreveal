@@ -311,7 +311,7 @@ export default function App() {
         const nextTile = revealOrder[revealedCount];
         setRevealedCount((c) => Math.min(c + step, totalTiles));
         salonAudio.playReveal();
-        // Trigger dramatic 3-second fullscreen tile zoom whenever a single tile is revealed
+        // Trigger dramatic 1.5-second fullscreen tile zoom whenever a single tile is revealed
         if (step === 1 && autoZoom && nextTile !== undefined) {
           setZoomedTileIndex(nextTile);
         }
@@ -844,9 +844,9 @@ export default function App() {
                 </div>
               </div>
 
-              {/* 3-second field zoom toggle */}
+              {/* 1.5-second field zoom toggle */}
               <div className="flex items-center justify-between gap-2 pt-0.5">
-                <span className="text-[11px] text-[#e8d49f]/85">Feld-Zoom (3 Sek.)</span>
+                <span className="text-[11px] text-[#e8d49f]/85">Feld-Zoom (1,5 Sek.)</span>
                 <div className="flex items-center gap-0.5 rounded-[2px] border border-[#c9a14a]/35 bg-[#1a110f]/80 p-0.5">
                   <button
                     type="button"
@@ -1249,7 +1249,7 @@ export default function App() {
             gridSize={gridSize}
             tileIndex={zoomedTileIndex}
             aspectRatio={currentAspect}
-            durationMs={3000}
+            durationMs={1500}
             playerNames={playerNames}
             isTvMode={isTv}
             onFinish={() => setZoomedTileIndex(null)}
